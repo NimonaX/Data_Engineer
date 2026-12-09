@@ -45,6 +45,19 @@ Using MDM, we maintain one standard customer record and synchronise it across al
 - Creates a single source of truth.
 - Improves data accuracy.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Master Data Management means managing the most important business entities, like customers, products, employees and suppliers, in one centralised and standardised way.
+
+In real companies, the same customer can be stored in CRM, ERP and billing systems, and each system may have a different name or contact details for that customer. This leads to duplicates and confusing reports.
+
+As a Data Engineer, I would bring the records from these systems together, standardise them, match and remove duplicates, and apply business rules to build one standard customer record. Then that master record is synchronised back across all the systems.
+
+The benefit is that every team works with one consistent and accurate version of the customer, so MDM becomes the base for a single source of truth.
+
+</details>
+
 ---
 
 ## 2. What is Data Governance?
@@ -70,6 +83,21 @@ In a banking organisation:
 - Defines data ownership.
 - Maintains data quality.
 - Ensures regulatory compliance.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Governance is a set of policies, rules and processes that decide how data is managed across an organisation.
+
+It answers simple questions: who owns the data, who can access it, how it should be stored, and which standards it must follow for quality and security. Without governance, data ends up in different formats and sensitive data can be exposed.
+
+For example, in a bank, customer data is owned by the customer management team, only authorised employees can access sensitive customer information, and data must follow standard formats and quality rules.
+
+As a Data Engineer, I support governance by applying the access rules, following the agreed data standards, and building quality checks into my pipelines.
+
+Overall, governance improves security, makes ownership clear, and helps the organisation stay compliant with regulations.
+
+</details>
 
 ---
 
@@ -102,6 +130,21 @@ Data Lineage helps us track the complete data flow and transformations.
 - Supports auditing.
 - Helps identify the impact of changes.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Lineage means tracking data from its original source to its final destination, including every transformation applied on the way.
+
+It matters because when a report shows a wrong number, we need to know where that number came from and which step changed it.
+
+For example, in an AWS pipeline, data moves from an on-premise SQL Server through AWS DMS into Amazon S3, AWS Glue transforms it using PySpark, it is loaded into Amazon Redshift, and finally Power BI uses it for reporting. Lineage lets me see this complete flow.
+
+As a Data Engineer, I use lineage to debug issues faster, to support audits, and to check the impact before changing a table or column, so I know which downstream reports will be affected.
+
+So lineage gives transparency and confidence in the data.
+
+</details>
+
 ---
 
 ## 4. What is Data Deduplication?
@@ -133,6 +176,19 @@ df = df.dropDuplicates(["email"])
 - Prevents incorrect reporting.
 - Maintains unique records.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Deduplication is the process of identifying and removing duplicate records, so that the same information is not stored multiple times.
+
+Duplicates usually come from multiple sources or repeated loads, and they cause wrong counts, incorrect reporting and extra storage.
+
+As a Data Engineer, I first decide which key defines a duplicate, for example customer ID or email. Then I identify the duplicates and keep only the correct record based on business rules. In PySpark, a simple way is the `dropDuplicates` function on the key columns, and in SQL I can find them using `GROUP BY` with `HAVING COUNT(*) > 1`.
+
+This keeps records unique, improves data quality, and prevents incorrect reports.
+
+</details>
+
 ---
 
 ## 5. What is Data Profiling?
@@ -161,6 +217,21 @@ Based on these findings, we apply data-cleaning rules before loading the data in
 - Improves ETL reliability.
 - Supports data validation.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Profiling means analysing a dataset to understand its structure, quality, completeness and patterns before I start processing it.
+
+It is important because if I load data without knowing its problems, those problems go straight into the warehouse and the reports.
+
+For example, if I receive 10,000 customer records, profiling may show that 500 have missing email addresses, 100 have duplicate customer IDs, 200 have invalid phone numbers, and some have incorrect date formats.
+
+As a Data Engineer, I use these findings to decide my data-cleaning and validation rules before loading the data into the warehouse.
+
+So profiling helps me understand the dataset early and makes the ETL pipeline more reliable.
+
+</details>
+
 ---
 
 ## 6. What is a Data Catalog?
@@ -184,6 +255,19 @@ Suppose we have customer data stored in Amazon S3. An AWS Glue Crawler can scan 
 - Improves data accessibility.
 - Supports data governance.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, a Data Catalog is a centralised repository of metadata, which means information about the data, such as table names, column names, data types, descriptions, owners and locations.
+
+As the number of datasets grows, people struggle to find the right data and to understand what each column means. A catalog solves this by making data easy to discover.
+
+In AWS, I use the AWS Glue Data Catalog. For example, if customer data is stored in Amazon S3, a Glue Crawler can scan it and automatically create table definitions in the catalog, and then I can query that data using Amazon Athena.
+
+The benefit is better data discovery and accessibility, and it also supports data governance.
+
+</details>
+
 ---
 
 ## 7. What is Data Drift?
@@ -205,6 +289,21 @@ We can monitor such changes using data quality checks and alerts.
 - Detects data quality problems.
 - Helps maintain reliable pipelines.
 - Supports machine learning model performance.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Drift means that the characteristics, patterns or distribution of incoming data change over time compared to the historical data.
+
+This matters because the pipeline may still run successfully while the data itself has changed. That could be a real business change or a hidden data issue, and it can also affect machine learning models trained on the old patterns.
+
+For example, an e-commerce company normally receives 1,000 orders per day and suddenly receives 10,000, or missing customer emails jump from 2% to 30%.
+
+As a Data Engineer, I monitor such metrics with data quality checks and set up alerts when the values move outside the normal pattern, so the team can investigate quickly.
+
+This helps catch unexpected problems early and keeps pipelines reliable.
+
+</details>
 
 ---
 
@@ -250,6 +349,19 @@ WHEN NOT MATCHED THEN
 - Supports safe job retries.
 - Maintains data consistency.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Idempotency means that if I run the same operation multiple times, the final result stays the same, without creating duplicate effects.
+
+This is very important in ETL because jobs fail and get rerun. For example, if a job loads 1,000 customer records and then fails due to a network issue, the rerun should not insert the same 1,000 records again.
+
+As a Data Engineer, I make loads idempotent by using primary keys and unique constraints, and by using upsert or `MERGE` statements, which update a record if it already exists and insert it if it does not. I also keep process tracking so I know what has already been loaded.
+
+The benefit is that job retries are safe, there are no duplicates, and the data stays consistent.
+
+</details>
+
 ---
 
 ## 9. What is Incremental Loading?
@@ -287,6 +399,19 @@ We can implement incremental loading using:
 - Reduces resource consumption.
 - Saves infrastructure costs.
 - Supports scalable pipelines.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Incremental Loading means processing only the new or modified records instead of processing the entire dataset every time.
+
+This matters because full loads become slow and expensive as data grows. For example, if a table has 10 lakh customer records but only 5,000 are new or updated each day, there is no need to process all 10 lakh.
+
+As a Data Engineer, I identify the changed records using a timestamp column like `updated_at`, an auto-incrementing ID, or CDC, which is Change Data Capture using the database transaction logs. I keep track of the last loaded point, so the next run continues from there.
+
+This gives faster ETL, lower resource consumption, lower infrastructure cost, and pipelines that scale well.
+
+</details>
 
 ---
 
@@ -329,6 +454,19 @@ invalid_df = df.subtract(valid_df)
 - Prevents invalid records.
 - Maintains business rules.
 - Improves pipeline reliability.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Validation means checking whether incoming data satisfies predefined business rules and quality requirements before storing or processing it.
+
+It matters because even a few bad records, like a NULL customer ID, can break joins and give wrong reports.
+
+As a Data Engineer, I define clear rules. For example, customer ID should not be NULL and should be unique, email should follow a valid format, age should be greater than zero, and phone numbers should have the expected number of digits. In PySpark, I filter out the valid records, and the records that fail go to a separate error or quarantine table so they can be investigated.
+
+This keeps the data accurate and consistent and makes the pipeline more reliable.
+
+</details>
 
 ---
 
@@ -390,6 +528,21 @@ Now, all reporting and analytics teams can use the same trusted customer informa
 - **Master Data:** Important business entities such as customers, products, and employees.
 - **MDM (Master Data Management):** Process of managing master data consistently across systems.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Source of Truth means maintaining one trusted and centralised place where the organisation keeps accurate, consistent and updated data.
+
+In real-world scenarios, data comes from multiple systems like CRM, ERP, payment applications, databases and Excel files. The same customer may have a different name or phone number in each system, which creates inconsistencies.
+
+As a Data Engineer, I would extract the data from all these systems, standardise names and formats, identify duplicate records, and apply business rules to select the correct information and create a master record.
+
+Then I would store that trusted record in a centralised database or data warehouse.
+
+Finally, all reporting and analytics teams use the same trusted data, so everyone sees the same numbers.
+
+</details>
+
 ---
 
 ## 2. How do you integrate data from multiple sources?
@@ -430,6 +583,19 @@ For example, if customer data comes from MySQL, PostgreSQL, APIs, and Excel file
                  (Reports)     (Insights)      (Models)
 ```
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, integrating data from multiple sources means bringing data from different systems into one standard format in one centralised place.
+
+The challenge is that every source has its own structure. For example, customer data might come from MySQL, transactions from PostgreSQL, sales data from a REST API, and manual data from Excel files.
+
+First, I would identify all the sources, understand their structures, and find the common fields between them. Then I would build an ETL or ELT pipeline using Python, PySpark or AWS Glue to extract the data, transform it into a standard format, validate it and remove duplicates. Finally, I would load it into a centralised data warehouse like Amazon Redshift or Snowflake.
+
+From there, Power BI reports, analytics and AI or ML models can all use the same integrated data.
+
+</details>
+
 ---
 
 ## 3. How do you ensure data accuracy, completeness, consistency, and reliability?
@@ -465,6 +631,21 @@ print(len(df))
 
 I also maintain rejected records separately so that invalid data can be investigated and corrected instead of silently being discarded.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, maintaining data quality means making sure the data is accurate, complete, consistent and reliable.
+
+Accuracy means the data is correct, completeness means required fields like customer ID are not missing, consistency means the data is the same across systems, and reliability means the pipeline is dependable and does not silently fail.
+
+As a Data Engineer, I add validation checks at different stages of the ETL pipeline. For example, on customer data I check for missing customer IDs, duplicate customer IDs, invalid email addresses and the total record count, using Pandas.
+
+I also keep rejected records separately, so invalid data can be investigated and corrected instead of silently being discarded.
+
+This way, the business can trust the data that reaches their reports.
+
+</details>
+
 ---
 
 ## 4. What is Data Reconciliation?
@@ -497,6 +678,21 @@ A successful reconciliation indicates that source and target data are aligned fo
 
 > **Important:** We should not compare only record counts. We should also compare business-level values, aggregates, and individual records where necessary.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, Data Reconciliation is comparing data between the source and target systems to make sure all records and values were transferred correctly.
+
+For example, if the source has 10,000 transaction records but the target warehouse has only 9,800, I need to find out what happened to those 200 records.
+
+First, I would compare the record counts and identify the missing records. Then I would check rejected records and validation failures, compare important business values like transaction amounts, and check for duplicates. Finally, I would reprocess the missing records if required.
+
+One important point is that matching counts alone is not enough. I also compare business-level values, aggregates, and individual records where necessary.
+
+This gives confidence that the target data really matches the source.
+
+</details>
+
 ---
 
 ## 5. How do you manage historical data?
@@ -528,6 +724,19 @@ I use historical data management techniques to maintain previous versions of rec
 
 This allows the organisation to understand where the customer was living at a particular point in time.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, managing historical data means keeping the previous versions of a record instead of simply overwriting it when something changes.
+
+The common approach in data warehousing is Slowly Changing Dimensions. SCD Type 1 just overwrites the old value, so no history is kept. SCD Type 2 creates a new record whenever important information changes and keeps the old one. SCD Type 3 keeps limited history using additional columns.
+
+For example, if a customer moves from Mumbai to Pune, with SCD Type 2 I would close the Mumbai record with an end date and mark it as not current, and insert a new Pune record with a start date and mark it as current.
+
+This allows the business to know where the customer was living at any particular point in time.
+
+</details>
+
 ---
 
 ## 6. How do you monitor data quality?
@@ -550,6 +759,21 @@ I can use Python, SQL, AWS Glue Data Quality, CloudWatch, or tools like Great Ex
 
 If a validation fails, I can log the error, move invalid records into a quarantine or reject table, and notify the concerned team through SNS or email. This helps identify data quality issues before they affect business reports.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, monitoring data quality means having automated checks in the pipeline that catch issues in production before they affect business reports.
+
+As a Data Engineer, I check for NULL values, duplicate records, wrong data types and unexpected values. I also monitor source and target record counts, pipeline execution time, and the number of failed and rejected records.
+
+For tools, I can use Python, SQL, AWS Glue Data Quality, CloudWatch, or Great Expectations.
+
+When a validation fails, I log the error, move the invalid records into a quarantine or reject table, and notify the concerned team through SNS or email.
+
+The benefit is that we find data problems early, instead of hearing about them from business users.
+
+</details>
+
 ---
 
 ## 7. How would you eliminate manual data handling and disconnected data sources?
@@ -569,6 +793,19 @@ First, I would identify all the Excel files, understand their formats, and ident
 7. Schedule the pipeline using Airflow or AWS services.
 
 Now business teams can access updated data through Power BI dashboards instead of manually combining Excel files.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, this problem is about replacing manual Excel work with an automated and centralised pipeline.
+
+When teams combine many Excel files by hand every day, it is slow and error-prone, and the data stays disconnected.
+
+First, I would identify all the Excel files, understand their formats and find the common business fields. Then I would build an automated ETL pipeline using Python or AWS Glue that collects the files from a centralised S3 location, validates the data, standardises column names and formats, removes duplicates, applies business rules, and loads the clean data into a centralised database or warehouse. Finally, I would schedule it using Airflow or AWS services.
+
+Now business teams simply open Power BI dashboards with updated data instead of combining Excel files manually.
+
+</details>
 
 ---
 
@@ -594,6 +831,19 @@ Power BI can consume curated data for reporting, while AI/ML applications can us
 
 The main objective is to create a reusable, scalable, and reliable data platform.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, a scalable data foundation is a centralised data platform where data from multiple sources is collected, processed, validated and stored in a structured way, so it can be reused for many purposes.
+
+I usually design it in layers. A source layer collects data from APIs, databases and files. A raw layer stores the original data. A processing layer cleans, transforms and validates it. A curated layer stores business-ready data. And a consumption layer serves reporting, analytics and AI or ML.
+
+For example, I can use Amazon S3 for raw and processed data, AWS Glue or PySpark for transformation, and Redshift for analytical queries. Power BI uses the curated data for reporting, and AI applications use the same trusted data for model training, predictions and RAG-based applications.
+
+The main goal is a reusable, scalable and reliable data platform.
+
+</details>
+
 ---
 
 # Part 3 – Scenario-Based Questions
@@ -611,6 +861,21 @@ First, I would identify the customer data available in all three systems and und
 I would integrate all three sources using ETL pipelines, perform data cleansing and deduplication, and apply business rules to identify the correct customer information.
 
 Finally, I would maintain a master customer table in a centralised data warehouse, which would act as the trusted source for reporting and analytics.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, this is a classic master data problem, where there is no single trusted customer record.
+
+First, I would study the customer data in the Sales, Finance and Marketing systems and understand where they differ. Then I would define a common customer structure and identify a unique customer identifier.
+
+Next, I would integrate all three sources using ETL pipelines, perform data cleansing and deduplication, and apply business rules to identify the correct customer information.
+
+Finally, I would maintain a master customer table in a centralised data warehouse, which acts as the trusted source for reporting and analytics.
+
+To stop this from happening again, all departments would use this master customer table instead of maintaining their own versions.
+
+</details>
 
 ---
 
@@ -630,6 +895,21 @@ First, I would not assume that the ETL pipeline has failed completely. I would i
 
 I would compare source and target data using primary keys and reconciliation queries. After identifying the root cause, I would reprocess the missing records and verify the final counts.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, a count difference does not automatically mean the ETL pipeline failed completely, so I would investigate before reacting.
+
+First, I would check whether all 1 lakh source records were actually extracted. Then I would check whether any records failed during transformation, were rejected by validation rules, were removed as duplicates, or were missed by the incremental loading logic.
+
+Next, I would compare source and target using primary keys and reconciliation queries to find exactly which records are missing.
+
+Finally, after finding the root cause, I would reprocess the missing records and verify the final counts again.
+
+To prevent it in future, I would add automated reconciliation checks on counts and key business values after every load, with alerts when they do not match.
+
+</details>
+
 ---
 
 ## Scenario 3: Two systems have different values for the same customer
@@ -646,6 +926,21 @@ I would also maintain source information, timestamps, and audit history so that 
 
 This is called defining **data ownership** and **data survivorship rules**.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, I should never select one value randomly. The answer depends on business rules and data ownership.
+
+First, I would understand the business rules and identify which system is the authoritative source for customer contact information. For example, if CRM is the official system responsible for maintaining contact details, I would use the CRM phone number as the trusted value.
+
+Then I would apply this as a rule in the pipeline, so the same decision is taken automatically every time there is a conflict.
+
+I would also maintain the source information, timestamps and audit history, so every change can be tracked.
+
+This is called defining data ownership and data survivorship rules, and it keeps the customer data consistent.
+
+</details>
+
 ---
 
 ## Scenario 4: Business wants historical reports
@@ -657,6 +952,21 @@ This is called defining **data ownership** and **data survivorship rules**.
 I would implement **SCD Type 2** in the data warehouse. Whenever the customer's city changes, I would expire the previous record and insert a new record with effective start and end dates.
 
 This allows us to retrieve historical customer information based on a particular date.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, this is a historical tracking requirement, and the right approach is SCD Type 2 in the data warehouse.
+
+Whenever the customer's city changes, I would not overwrite the old value. Instead, I would expire the previous record by setting its end date, and insert a new record with the new city and a new effective start date.
+
+So if the customer changed city three times, the table keeps a separate row for each city, each with its own start and end dates.
+
+To answer the business question, I would simply pick the record whose effective dates cover the previous financial year.
+
+This way, we can always retrieve the customer's information as it was on any particular date.
+
+</details>
 
 ---
 
@@ -679,6 +989,21 @@ Then I would check:
 
 After identifying the difference, I would define a common business metric for revenue and make sure both dashboards use the same approved calculation.
 
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, when two departments show different revenue numbers, the cause is usually a different business definition, not only a technical bug.
+
+First, I would understand how each department defines revenue. For example, Finance might calculate revenue after cancellations and refunds, whereas Sales might include gross sales.
+
+Then I would check the source systems used by both reports, the date filters and time zones, duplicate transactions, cancelled and refunded transactions, the revenue calculation logic, and the ETL transformation rules.
+
+Finally, after identifying the difference, I would define a common business metric for revenue and make sure both dashboards use the same approved calculation.
+
+To prevent this again, that approved definition would be maintained in one central place and reused across all reports.
+
+</details>
+
 ---
 
 ## Scenario 6: A source system sends duplicate records every day
@@ -694,6 +1019,21 @@ First, I would identify a unique transaction ID or business key. Before insertin
 I can use SQL MERGE or UPSERT operations to insert new records and update existing records when required.
 
 I would also maintain unique constraints and track processed records to prevent duplicate loading during pipeline retries.
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, the solution is to make the data load idempotent, so the same record can arrive many times but is stored only once.
+
+First, I would identify a unique transaction ID or business key. Then, before inserting records, I would check whether that transaction already exists in the target table.
+
+For the load itself, I would use a SQL `MERGE` or upsert operation, which inserts new records and updates existing records when required.
+
+I would also maintain unique constraints on the target table and track processed records, so even pipeline retries do not create duplicates.
+
+This way, the target table stays clean no matter how many times the source sends the same data.
+
+</details>
 
 ---
 
@@ -745,6 +1085,19 @@ WHERE email IN (
     HAVING COUNT(*) > 1
 );
 ```
+
+<details>
+<summary>🎤 How to answer in the interview</summary>
+
+In my understanding, this question has two steps: first find which emails are duplicated, and then show the full records for those emails.
+
+So I write an inner query that groups customers by email and uses `HAVING COUNT(*) > 1` to keep only the emails that appear more than once. I also exclude NULL emails, because a missing email is not really a duplicate.
+
+Then the outer query selects all columns from the customers table where the email is `IN` that list.
+
+In the sample data, this returns both Rahul records, 101 and 103, so I can compare them and decide which one to keep based on business rules.
+
+</details>
 
 **Q5. Find customer counts city-wise.**
 
