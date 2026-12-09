@@ -12,5 +12,6 @@ Interview revision notes for Data Engineer roles.
 | 6 | [Python_Interview_QA.md](Python_Interview_QA.md) | Data types, data structures, functions, generators, decorators, OOP, exceptions, memory & GIL, concurrency, Python for DE (APIs, boto3, DB, logging), coding & tricky-output questions |
 | 7 | [Pandas_Interview_QA.md](Pandas_Interview_QA.md) | Reading/writing, loc vs iloc, missing values, duplicates, apply vs map, groupby/transform, merge & reconciliation, pivot/melt, shift/rolling, performance, DE scenarios |
 | 8 | [PySpark_Interview_QA.md](PySpark_Interview_QA.md) | Architecture, lazy evaluation, narrow vs wide, joins & broadcast, window functions, UDFs, partitioning, caching, AQE & skew, OOM, streaming, Delta Lake, AWS Glue, coding questions |
+| 9 | [IIDE_Lead_Interview_Prep.md](IIDE_Lead_Interview_Prep.md) | IIDE Lead role prep: tell me about yourself, all 7 resume projects with follow-ups, IIDE platform design, PostgreSQL student schema (tested), indexing, ACID, partitioning, migrations, SQL practice, lead scenarios, 90-day plan, HR answers |
 
 > **🎤 How to answer in the interview:** most questions end with a collapsible block (click the ▶ arrow) holding a ready-to-speak, first-person answer you can say to the interviewer.
