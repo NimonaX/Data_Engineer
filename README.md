@@ -14,4 +14,10 @@ Interview revision notes for Data Engineer roles.
 | 8 | [PySpark_Interview_QA.md](PySpark_Interview_QA.md) | Architecture, lazy evaluation, narrow vs wide, joins & broadcast, window functions, UDFs, partitioning, caching, AQE & skew, OOM, streaming, Delta Lake, AWS Glue, coding questions |
 | 9 | [IIDE_Lead_Interview_Prep.md](IIDE_Lead_Interview_Prep.md) | IIDE Lead role prep: tell me about yourself, all 7 resume projects with follow-ups, IIDE platform design, PostgreSQL student schema (tested), indexing, ACID, partitioning, migrations, SQL practice, lead scenarios, 90-day plan, HR answers |
 
+**Role-specific folders**
+
+| Folder | Role | Covers |
+| ------ | ---- | ------ |
+| [Supply_Chain_Software_Developer/](Supply_Chain_Software_Developer/README.md) | Software Developer – Supply Chain Analytics | 11 files: Python, SQL & ClickHouse/BigQuery/Redshift, ETL, REST APIs, FastAPI, production debugging, CI/CD & testing, dashboards (Chart.js/D3), AI/LLM, supply chain domain, projects & top 15 scenarios |
+
 > **🎤 How to answer in the interview:** most questions end with a collapsible block (click the ▶ arrow) holding a ready-to-speak, first-person answer you can say to the interviewer.
